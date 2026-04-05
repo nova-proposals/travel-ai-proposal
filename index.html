@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>topinc 様 WordPress×AI 旅行サイトDX ご提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f1f3d;
+    --navy-mid: #1a3260;
+    --blue: #2563be;
+    --blue-light: #dbeafe;
+    --sky: #7fb3e8;
+    --accent: #e8a020;
+    --accent-light: #fef3cd;
+    --warm-white: #f8f7f4;
+    --warm-gray: #f0ede6;
+    --text-dark: #111827;
+    --text-mid: #374151;
+    --text-light: #6b7280;
+    --border: rgba(0,0,0,0.08);
+    --code-bg: #1e293b;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    line-height: 1.7;
+  }
+
+  .page-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    min-height: 100vh;
+  }
+
+  /* ===== SIDEBAR ===== */
+  .header-sidebar {
+    background: var(--navy);
+    color: white;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--sky);
+    border: 1px solid var(--sky);
+    padding: 4px 10px;
+    margin-bottom: 2rem;
+    width: fit-content;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+    font-size: 1.35rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+
+  .hero-subtitle {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-note {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 2.5rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .divider {
+    width: 32px;
+    height: 1px;
+    background: var(--sky);
+    margin-bottom: 2rem;
+    opacity: 0.5;
+  }
+
+  .header-nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .header-nav a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-nav a::before {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 1px;
+    background: var(--sky);
+    flex-shrink: 0;
+    opacity: 0.5;
+    transition: width 0.2s, opacity 0.2s;
+  }
+
+  .header-nav a:hover { color: white; }
+  .header-nav a:hover::before { width: 22px; opacity: 1; }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 2rem;
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.2);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ===== MAIN ===== */
+  .content-main {
+    padding: 4rem 3rem;
+    max-width: 780px;
+  }
+
+  /* ===== CONCEPT ===== */
+  .concept-hero {
+    margin-bottom: 4rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .concept-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: var(--blue);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .concept-headline {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+    font-size: 1.9rem;
+    line-height: 1.7;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .concept-body {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.95;
+    max-width: 580px;
+  }
+
+  /* ===== SECTIONS ===== */
+  .proposal-card {
+    margin-bottom: 3.5rem;
+    padding-bottom: 3.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .proposal-card:last-of-type { border-bottom: none; }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.8rem;
+  }
+
+  .section-num {
+    width: 26px;
+    height: 26px;
+    background: var(--navy);
+    color: white;
+    font-size: 0.68rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .section-title h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 400;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== AI FLOW DIAGRAM ===== */
+  .flow-diagram {
+    margin: 0 0 2rem;
+  }
+
+  .flow-diagram-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .flow-steps {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 0.8rem;
+  }
+
+  .flow-step {
+    flex: 1;
+    background: var(--navy);
+    color: white;
+    padding: 1rem 0.8rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .flow-step::after {
+    content: '';
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 22px solid transparent;
+    border-bottom: 22px solid transparent;
+    border-left: 14px solid var(--navy);
+    z-index: 1;
+  }
+
+  .flow-step:last-child::after { display: none; }
+
+  .flow-step-num {
+    font-size: 0.6rem;
+    color: var(--sky);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 0.3rem;
+  }
+
+  .flow-step-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .flow-step-sub {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.55);
+    margin-top: 0.2rem;
+    line-height: 1.4;
+  }
+
+  .flow-step.accent {
+    background: var(--blue);
+  }
+
+  .flow-step.accent::after {
+    border-left-color: var(--blue);
+  }
+
+  .flow-note {
+    font-size: 0.78rem;
+    color: var(--text-mid);
+    background: var(--blue-light);
+    padding: 0.8rem 1rem;
+    border-left: 3px solid var(--blue);
+    line-height: 1.7;
+  }
+
+  /* ===== PRIORITY TABLE ===== */
+  .priority-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .priority-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: start;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: white;
+    border: 1px solid var(--border);
+  }
+
+  .priority-badge {
+    font-size: 0.65rem;
+    font-family: 'DM Mono', monospace;
+    padding: 3px 8px;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  .priority-badge.high {
+    background: var(--navy);
+    color: white;
+  }
+
+  .priority-badge.mid {
+    background: var(--blue-light);
+    color: var(--blue);
+  }
+
+  .priority-badge.low {
+    background: var(--warm-gray);
+    color: var(--text-light);
+  }
+
+  .priority-content h4 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+
+  .priority-content p {
+    font-size: 0.76rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  .priority-method {
+    font-size: 0.68rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--text-light);
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+
+  /* ===== PLUGIN VS CUSTOM ===== */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 1.2rem;
+  }
+
+  .compare-col {
+    background: white;
+    padding: 1.2rem;
+  }
+
+  .compare-col.recommended {
+    background: var(--navy);
+    color: white;
+  }
+
+  .compare-header {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .compare-col.recommended .compare-header {
+    color: var(--sky);
+    border-bottom-color: rgba(255,255,255,0.15);
+  }
+
+  .compare-col.recommended .compare-item {
+    color: rgba(255,255,255,0.8);
+  }
+
+  .compare-item {
+    font-size: 0.78rem;
+    color: var(--text-mid);
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.5;
+  }
+
+  .compare-item::before {
+    content: '→';
+    font-size: 0.7rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+    opacity: 0.5;
+  }
+
+  .compare-note {
+    font-size: 0.76rem;
+    color: var(--text-mid);
+    background: var(--accent-light);
+    padding: 0.8rem 1rem;
+    border-left: 3px solid var(--accent);
+    line-height: 1.7;
+  }
+
+  /* ===== FLOW LIST ===== */
+  .flow-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .flow-list-item {
+    display: flex;
+    gap: 0;
+  }
+
+  .flow-list-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 44px;
+    flex-shrink: 0;
+  }
+
+  .flow-list-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+    margin-top: 20px;
+    flex-shrink: 0;
+  }
+
+  .flow-list-connector {
+    width: 1px;
+    flex: 1;
+    background: rgba(37,99,190,0.2);
+    margin: 3px 0;
+  }
+
+  .flow-list-item:last-child .flow-list-connector { display: none; }
+
+  .flow-list-content {
+    flex: 1;
+    padding: 0.85rem 0 0.85rem 0.5rem;
+  }
+
+  .flow-list-content h4 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    color: var(--text-dark);
+  }
+
+  .flow-list-content p {
+    font-size: 0.77rem;
+    color: var(--text-light);
+    line-height: 1.65;
+  }
+
+  /* ===== SCHEDULE ===== */
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 1.2rem;
+  }
+
+  .schedule-col {
+    background: white;
+    padding: 1rem 0.8rem;
+  }
+
+  .schedule-col.highlight {
+    background: var(--navy);
+  }
+
+  .schedule-month {
+    font-size: 0.68rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .schedule-col.highlight .schedule-month {
+    color: var(--sky);
+  }
+
+  .schedule-task {
+    font-size: 0.76rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  .schedule-col.highlight .schedule-task {
+    color: rgba(255,255,255,0.85);
+  }
+
+  .schedule-bar {
+    height: 3px;
+    background: var(--blue-light);
+    margin-bottom: 0.6rem;
+  }
+
+  .schedule-col.highlight .schedule-bar {
+    background: var(--sky);
+  }
+
+  /* ===== CTA ===== */
+  .cta-card {
+    background: var(--navy);
+    color: white;
+    padding: 2.5rem 3rem;
+    border-bottom: none !important;
+  }
+
+  .cta-message {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 300;
+    font-size: 1.15rem;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 0.8rem;
+  }
+
+  .cta-sub {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 2rem;
+    line-height: 1.8;
+  }
+
+  .portfolio-link-box {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .portfolio-link-box span {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--sky);
+    display: block;
+    margin-bottom: 0.4rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .portfolio-link-box a {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    transition: color 0.2s;
+  }
+
+  .portfolio-link-box a:hover { color: white; }
+
+  /* ===== FOOTER ===== */
+  .proposal-footer {
+    padding: 2rem 0 1rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  .footer-note {
+    font-size: 0.73rem;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 0.8rem;
+  }
+
+  .copyright {
+    font-size: 0.7rem;
+    color: #ccc;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 860px) {
+    .page-layout { grid-template-columns: 1fr; }
+    .header-sidebar { position: static; height: auto; padding: 2rem 1.5rem; }
+    .header-nav { display: none; }
+    .content-main { padding: 2.5rem 1.5rem; }
+    .flow-steps { flex-direction: column; }
+    .flow-step::after { display: none; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .schedule-grid { grid-template-columns: 1fr 1fr; }
+    .priority-item { grid-template-columns: 1fr; }
+    .priority-method { display: none; }
+    .cta-card { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-layout">
+
+  <!-- SIDEBAR -->
+  <header class="header-sidebar">
+    <div class="badge">PROPOSAL</div>
+    <h1 class="hero-title">WordPress × AI<br>旅行サイトDX<br>ご提案</h1>
+    <p class="hero-subtitle">ご応募した件について、AI機能の実装イメージをまとめてみました。参考になれば幸いです。</p>
+    <p class="hero-note">site: ai-dx-proposal.html</p>
+    <div class="divider"></div>
+    <nav class="header-nav">
+      <ul>
+        <li><a href="#concept">提案の考え方</a></li>
+        <li><a href="#flow">AIユーザー導線設計</a></li>
+        <li><a href="#priority">機能の優先順位</a></li>
+        <li><a href="#method">実装方針</a></li>
+        <li><a href="#process">進め方</a></li>
+        <li><a href="#schedule">スケジュール</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <p>LP Studio Nova</p>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="content-main">
+
+    <!-- コンセプト -->
+    <section id="concept" class="concept-hero">
+      <p class="concept-label">Concept</p>
+      <h2 class="concept-headline">
+        「AI導入」ではなく、<br>「予約につながる体験」を作る。
+      </h2>
+      <p class="concept-body">
+        AI機能を盛り込むことよりも、「旅行者が迷わず動ける導線」を設計することが先だと考えています。何でも答えられる汎用チャットより、旅行条件のヒアリングから候補提案・予約誘導まで一本化した流れに絞ることで、ユーザーにとって使いやすく、サイト側にとってもCVに直結する仕組みができます。実装するAI機能は多ければ良いのではなく、「旅行者が本当に迷う場面」に絞って設計するのが重要だと思っています。
+      </p>
+    </section>
+
+    <!-- AI導線設計 -->
+    <section id="flow" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">1</div>
+        <h2>AIユーザー導線の設計案</h2>
+      </div>
+
+      <div class="flow-diagram">
+        <p class="flow-diagram-label">// PROPOSED USER FLOW</p>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <p class="flow-step-num">STEP 01</p>
+            <p class="flow-step-label">条件ヒアリング</p>
+            <p class="flow-step-sub">日程・人数・予算・目的</p>
+          </div>
+          <div class="flow-step accent">
+            <p class="flow-step-num">STEP 02</p>
+            <p class="flow-step-label">AIツアー候補提案</p>
+            <p class="flow-step-sub">条件に合った3〜5プラン</p>
+          </div>
+          <div class="flow-step">
+            <p class="flow-step-num">STEP 03</p>
+            <p class="flow-step-label">詳細確認・比較</p>
+            <p class="flow-step-sub">対話で絞り込み</p>
+          </div>
+          <div class="flow-step accent">
+            <p class="flow-step-num">STEP 04</p>
+            <p class="flow-step-label">予約・問い合わせ</p>
+            <p class="flow-step-sub">フォームへスムーズ誘導</p>
+          </div>
+        </div>
+        <div class="flow-note">
+          「何でも答える汎用チャット」より、このフローに特化した設計の方がユーザーが迷わず、CVRも上がりやすいと考えています。予約後の関連提案（モデルコースなど）はSTEP 04以降のアフターフォロー機能として追加できます。
+        </div>
+      </div>
+    </section>
+
+    <!-- 機能の優先順位 -->
+    <section id="priority" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">2</div>
+        <h2>AI機能の優先順位づけ</h2>
+      </div>
+
+      <div class="priority-list">
+        <div class="priority-item">
+          <span class="priority-badge high">HIGH</span>
+          <div class="priority-content">
+            <h4>対話型ツアー検索・提案</h4>
+            <p>旅行条件をヒアリングし、該当ツアーを候補として提示。CVに最も直結する機能。</p>
+          </div>
+          <span class="priority-method">Plugin + API</span>
+        </div>
+        <div class="priority-item">
+          <span class="priority-badge high">HIGH</span>
+          <div class="priority-content">
+            <h4>柔軟な問い合わせ対応（AI FAQ）</h4>
+            <p>よくある質問への自動応答。問い合わせ数削減と離脱防止に効く。</p>
+          </div>
+          <span class="priority-method">Plugin</span>
+        </div>
+        <div class="priority-item">
+          <span class="priority-badge mid">MID</span>
+          <div class="priority-content">
+            <h4>予約後のモデルコース自動提案</h4>
+            <p>予約したツアーに合わせた現地モデルコースをメール or ページで提供。LTV向上に寄与。</p>
+          </div>
+          <span class="priority-method">API連携</span>
+        </div>
+        <div class="priority-item">
+          <span class="priority-badge mid">MID</span>
+          <div class="priority-content">
+            <h4>パーソナライズツアー提案</h4>
+            <p>閲覧履歴や条件入力をもとに「あなたへのおすすめ」を表示。段階的に追加可能。</p>
+          </div>
+          <span class="priority-method">API連携</span>
+        </div>
+        <div class="priority-item">
+          <span class="priority-badge low">LATER</span>
+          <div class="priority-content">
+            <h4>多言語対応・インバウンド向け</h4>
+            <p>海外旅行者向けのAI対応。現状の優先度は低いが、拡張として検討可能。</p>
+          </div>
+          <span class="priority-method">API連携</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 実装方針 -->
+    <section id="method" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">3</div>
+        <h2>プラグイン vs カスタム実装の切り分け</h2>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-col">
+          <p class="compare-header">PLUGIN（既存活用）</p>
+          <div class="compare-item">ChatGPT連携プラグインで基本FAQ対応</div>
+          <div class="compare-item">導入コスト低・スピード重視の部分に適用</div>
+          <div class="compare-item">将来の運用・更新が自分で行いやすい</div>
+          <div class="compare-item">汎用機能はプラグインで十分カバー</div>
+        </div>
+        <div class="compare-col recommended">
+          <p class="compare-header">CUSTOM API連携（独自設計）</p>
+          <div class="compare-item">ツアーDBと連携した候補提案はAPI設計が必要</div>
+          <div class="compare-item">ユーザー体験の核心部分はカスタムで作り込む</div>
+          <div class="compare-item">フロー・UI含め御社の世界観に合わせて設計</div>
+          <div class="compare-item">将来の機能拡張がしやすい構造にする</div>
+        </div>
+      </div>
+
+      <div class="compare-note">
+        基本方針：運用しやすい部分はプラグインで素早く実装、「ユーザーがAIと対話してツアーを選ぶ」体験の核心部分はAPIカスタム実装で品質を担保する、という切り分けが現実的だと考えています。
+      </div>
+    </section>
+
+    <!-- 進め方 -->
+    <section id="process" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">4</div>
+        <h2>進め方</h2>
+      </div>
+
+      <div class="flow-list">
+        <div class="flow-list-item">
+          <div class="flow-list-line">
+            <div class="flow-list-dot"></div>
+            <div class="flow-list-connector"></div>
+          </div>
+          <div class="flow-list-content">
+            <h4>現状サイト・要件のヒアリング</h4>
+            <p>既存WordPressの構成・利用プラグイン・ツアーDBの状況を確認。実現可能な範囲と優先順位を整理します。</p>
+          </div>
+        </div>
+        <div class="flow-list-item">
+          <div class="flow-list-line">
+            <div class="flow-list-dot"></div>
+            <div class="flow-list-connector"></div>
+          </div>
+          <div class="flow-list-content">
+            <h4>AI機能の設計・仕様確定</h4>
+            <p>導入する機能の優先順位・フロー・UIイメージを共有。「何を作るか」を明確にしてから実装に入ります。</p>
+          </div>
+        </div>
+        <div class="flow-list-item">
+          <div class="flow-list-line">
+            <div class="flow-list-dot"></div>
+            <div class="flow-list-connector"></div>
+          </div>
+          <div class="flow-list-content">
+            <h4>プラグイン導入 + API実装</h4>
+            <p>優先度HIGHの機能から着手。テスト環境で動作確認しながら段階的に実装します。</p>
+          </div>
+        </div>
+        <div class="flow-list-item">
+          <div class="flow-list-line">
+            <div class="flow-list-dot"></div>
+            <div class="flow-list-connector"></div>
+          </div>
+          <div class="flow-list-content">
+            <h4>テスト・修正・本番適用</h4>
+            <p>実際のユーザー操作を想定したテストを実施。CVR・離脱率の改善につながるか確認しながら調整します。</p>
+          </div>
+        </div>
+        <div class="flow-list-item">
+          <div class="flow-list-line">
+            <div class="flow-list-dot"></div>
+            <div class="flow-list-connector"></div>
+          </div>
+          <div class="flow-list-content">
+            <h4>運用引き継ぎ・追加改善</h4>
+            <p>納品後の運用方法をレクチャー。効果測定をもとに追加機能の提案も継続的に行えます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- スケジュール -->
+    <section id="schedule" class="proposal-card">
+      <div class="section-title">
+        <div class="section-num">5</div>
+        <h2>スケジュール感</h2>
+      </div>
+
+      <div class="schedule-grid">
+        <div class="schedule-col">
+          <div class="schedule-bar"></div>
+          <p class="schedule-month">APR — MAY</p>
+          <p class="schedule-task">ヒアリング・現状確認・機能仕様確定</p>
+        </div>
+        <div class="schedule-col highlight">
+          <div class="schedule-bar"></div>
+          <p class="schedule-month">JUN — JUL</p>
+          <p class="schedule-task">優先機能の実装・テスト（HIGH機能から着手）</p>
+        </div>
+        <div class="schedule-col highlight">
+          <div class="schedule-bar"></div>
+          <p class="schedule-month">AUG — SEP</p>
+          <p class="schedule-task">MID機能の追加実装・UI調整・動作確認</p>
+        </div>
+        <div class="schedule-col">
+          <div class="schedule-bar"></div>
+          <p class="schedule-month">OCT</p>
+          <p class="schedule-task">本番適用・運用引き継ぎ・納品</p>
+        </div>
+      </div>
+
+      <div class="flow-note">
+        10月納品に向けて余裕を持ったスケジュールで進行できます。既存サイトの状況によって前後する可能性がありますが、優先度HIGHの機能から段階的にリリースする進め方も対応可能です。
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-card">
+      <p class="cta-message">
+        もし参考になれば、<br>うれしいです。
+      </p>
+      <p class="cta-sub">
+        ご検討中のところ失礼いたしました。もし気になる点があればお気軽にお声がけください。ざっくばらんにお話しできればと思っています。
+      </p>
+      <div class="portfolio-link-box">
+        <span>// PORTFOLIO</span>
+        <a href="https://lp-studio-nova.github.io/lp-studio-nova-portfolio/" target="_blank" rel="noopener noreferrer">
+          lp-studio-nova.github.io/lp-studio-nova-portfolio/
+        </a>
+      </div>
+    </section>
+
+    <footer class="proposal-footer">
+      <p class="footer-note">
+        ※本ページはAI機能実装のご提案イメージです。<br>
+        実際の実装範囲・費用はヒアリング後にご提案いたします。
+      </p>
+      <p class="copyright">&copy; LP Studio Nova</p>
+    </footer>
+
+  </main>
+</div>
+
+</body>
+</html>
